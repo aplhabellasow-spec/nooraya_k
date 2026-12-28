@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#064e3b" />
+  <title>NOORAYA — القرآن الكريم والتجويد</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald: #064e3b;
+      --emerald-dark: #043629;
+      --emerald-soft: #0c6b52;
+      --gold: #d4af37;
+      --gold-dark: #8c6a1f;
+      --gold-soft: rgba(212, 175, 55, 0.22);
+      --offwhite: #f6f4ee;
+      --mushaf-bg: #f4ebd2;
+      --card: #ffffff;
+      --text: #0f2922;
+      --muted: #4b635b;
+      --border: rgba(6, 78, 59, 0.14);
+      --arabic-font: 'Amiri', 'Scheherazade New', serif;
+      --arabic-size: 32px;
+      --safe-bottom: max(env(safe-area-inset-bottom, 0px), 28px);
+      --safe-top: max(env(safe-area-inset-top, 0px), 12px);
+      --nav-height: 64px;
+      --audio-height: 54px;
+    }
+
+    body.dark-mode,
+    [data-theme="dark"] {
+      --offwhite: #04291f;
+      --mushaf-bg: #0b261e;
+      --card: #07382b;
+      --text: #f6f4ee;
+      --muted: #c8d8d2;
+      --border: rgba(212, 175, 55, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--offwhite);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: calc(var(--nav-height) + var(--audio-height) + var(--safe-bottom) + 18px);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    #onboarding-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(20px + var(--safe-top)) 18px calc(24px + var(--safe-bottom));
+      background: linear-gradient(165deg, var(--emerald-dark) 0%, var(--emerald) 58%, #0a5c46 100%);
+      color: var(--offwhite);
+    }
+
+    .onboarding-card {
+      max-width: 480px;
+      width: 100%;
+      margin: auto;
+      background: rgba(246, 244, 238, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 22px;
+      padding: 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .arabic-title {
+      font-family: var(--arabic-font);
+      font-size: 2.4rem;
+      color: var(--gold);
+      margin: 12px 0 2px;
+      text-align: center;
+      direction: rtl;
+    }
+
+    .app-title { text-align: center; font-size: 1.5rem; margin: 0 0 6px; letter-spacing: 0.06em; }
+    .subtitle { text-align: center; font-size: 0.94rem; opacity: 0.9; margin: 0 0 18px; line-height: 1.5; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.85rem; margin-bottom: 5px; color: #efe9d4; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .btn-gold {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #e2c25b, var(--gold));
+      color: #052e23;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-gold:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn-emerald {
+      padding: 9px 13px;
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      background: var(--emerald);
+      color: var(--offwhite);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .nooraya-credit-banner {
+      border-top: 1px solid rgba(212, 175, 55, 0.55);
+      background: var(--emerald-dark);
+      color: var(--offwhite);
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border-radius: 12px;
+      max-width: 480px;
+      width: 100%;
+      margin: 14px auto 0;
+    }
+
+    .nooraya-credit-banner strong { color: var(--gold); }
+
+    .nooraya-settings-card {
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 16px;
+      background: var(--offwhite);
+      color: var(--emerald);
+      margin-top: 16px;
+    }
+
+    body.dark-mode .nooraya-settings-card,
+    [data-theme="dark"] .nooraya-settings-card { background: #05382b; color: var(--offwhite); }
+    .nooraya-settings-card h3 { margin: 0 0 6px; font-size: 1rem; }
+    .nooraya-settings-card p { margin: 0; font-size: 0.92rem; line-height: 1.5; }
+    .nooraya-settings-card small { display: block; margin-top: 6px; opacity: 0.85; }
+
+    #app-shell { display: none; }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--emerald);
+      color: var(--offwhite);
+      padding: calc(10px + var(--safe-top)) 14px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    header.topbar .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    header.topbar img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    main { max-width: 960px; margin: 0 auto; padding: 16px 14px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h3 { margin: 0 0 6px; color: var(--emerald); }
+    body.dark-mode .card h3, [data-theme="dark"] .card h3 { color: var(--gold); }
+
+    /* Mushaf reader inspired by traditional printed pages */
+    .mushaf-sheet {
+      background: var(--mushaf-bg);
+      border: 2px solid var(--gold-dark);
+      border-radius: 18px;
+      padding: 16px 14px 20px;
+      box-shadow: inset 0 0 0 3px rgba(212, 175, 55, 0.25);
+    }
+
+    .mushaf-surah-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.16), var(--card), rgba(212, 175, 55, 0.16));
+      margin-bottom: 14px;
+    }
+
+    .mushaf-banner-side {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 4px 10px;
+      white-space: nowrap;
+    }
+
+    body.dark-mode .mushaf-banner-side,
+    [data-theme="dark"] .mushaf-banner-side { color: var(--gold); }
+
+    .mushaf-banner-title {
+      font-family: var(--arabic-font);
+      font-size: 1.95rem;
+      font-weight: 700;
+      color: var(--text);
+      direction: rtl;
+      text-align: center;
+    }
+
+    .bismillah-box {
+      text-align: center;
+      direction: rtl;
+      font-family: var(--arabic-font);
+      font-size: calc(var(--arabic-size) * 1.05);
+      font-weight: 700;
+      color: var(--emerald);
+      padding: 8px 12px 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(140, 106, 31, 0.35);
+    }
+
+    body.dark-mode .bismillah-box,
+    [data-theme="dark"] .bismillah-box { color: var(--gold); }
+
+    .tawbah-notice {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 6px 10px 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed rgba(140, 106, 31, 0.35);
+    }
+
+    .quran-text {
+      font-family: var(--arabic-font);
+      font-size: var(--arabic-size);
+      line-height: 2.25;
+      direction: rtl;
+      text-align: justify;
+      text-align-last: right;
+      color: var(--text);
+    }
+
+    .ayah-medal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 6px;
+      margin: 0 4px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-dark);
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--emerald);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    body.dark-mode .ayah-medal,
+    [data-theme="dark"] .ayah-medal { color: var(--gold); border-color: var(--gold); }
+
+    .mushaf-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .surah-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .surah-item:hover { border-color: var(--gold); }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: var(--gold-soft);
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    body.dark-mode .pill, [data-theme="dark"] .pill { color: var(--gold); }
+
+    .audio-bar {
+      position: fixed;
+      bottom: calc(var(--nav-height) + var(--safe-bottom));
+      left: 0;
+      right: 0;
+      min-height: var(--audio-height);
+      background: var(--emerald-dark);
+      color: var(--offwhite);
+      border-top: 1px solid var(--gold);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 25;
+      font-size: 0.82rem;
+    }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      min-height: var(--nav-height);
+      background: var(--card);
+      border-top: 1.5px solid var(--gold);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 6px 4px calc(6px + var(--safe-bottom));
+      z-index: 30;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    nav.bottom-nav button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 8px 6px;
+      border-radius: 10px;
+      min-height: 44px;
+      flex: 1;
+    }
+
+    nav.bottom-nav button.active {
+      color: var(--emerald);
+      background: var(--gold-soft);
+    }
+
+    body.dark-mode nav.bottom-nav button.active,
+    [data-theme="dark"] nav.bottom-nav button.active { color: var(--gold); }
+
+    .row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <section id="onboarding-screen" aria-label="Accueil et création de compte">
+    <div class="onboarding-card">
+      <div style="text-align:center;">
+        <span class="brand-badge">Markaz Khalid Bun El Walid</span>
+        <div class="arabic-title">نورَايا</div>
+        <h1 class="app-title">NOORAYA</h1>
+        <p class="subtitle">
+          Application du Saint Coran (texte 100 % arabe), de la mémorisation et de l'apprentissage du tajwid.
+        </p>
+      </div>
+
+      <form id="register-form">
+        <div class="form-group">
+          <label for="user-name">Nom et prénom</label>
+          <input id="user-name" type="text" required placeholder="Ex. Moussa Camara" />
+        </div>
+        <div class="form-group">
+          <label for="user-email">Adresse e-mail</label>
+          <input id="user-email" type="email" required placeholder="exemple@markaz.org" />
+        </div>
+        <div class="form-group">
+          <label for="user-role">Profil</label>
+          <select id="user-role">
+            <option value="eleve">Élève / Apprenant</option>
+            <option value="enseignant">Enseignant — Markaz Khalid</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-gold">Créer mon compte et entrer</button>
+      </form>
+    </div>
+
+    <div id="nooraya-onboarding-credit" class="nooraya-credit-banner" dir="auto">
+      <strong>نورَايا — NOORAYA</strong> • Conception et réalisation :
+      <strong>Alpha Bella Sow</strong> <em>(ألفا بيلا سو)</em>
+    </div>
+  </section>
+
+  <div id="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icon.png" alt="Logo NOORAYA" onerror="this.style.display='none'" />
+        <div>
+          <strong>NOORAYA</strong>
+          <div style="font-size:0.75rem;color:var(--gold);">القرآن الكريم والتجويد</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;flex-shrink:0;">
+        <button id="resume-btn" class="btn-emerald" type="button">Reprendre</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="view-home" class="view active">
+        <div class="card" style="background:linear-gradient(135deg,var(--emerald),var(--emerald-dark));color:var(--offwhite);border-color:var(--gold);">
+          <div class="pill" style="background:rgba(212,175,55,0.2);color:var(--gold);">Bienvenue</div>
+          <h2 id="welcome-user" style="margin:10px 0 6px;">Assalamu Alaikum</h2>
+          <p style="margin:0;opacity:0.9;">
+            Lecture du Coran exclusivement en arabe, récitations audio, Académie du Tajwid, quiz et suivi de mémorisation.
+          </p>
+        </div>
+
+        <div class="grid-cards">
+          <div class="card" onclick="switchView('quran')" style="cursor:pointer;">
+            <h3>Le Saint Coran</h3>
+            <p class="subtitle" style="text-align:left;margin:0;">114 sourates • Recherche &amp; favoris</p>
+          </div>
+          <div class="card" onclick="switchView('audio')" style="cursor:pointer;">
+            <h3>Récitation Audio</h3>
+            <p class="subtitle" style="text-align:left;margin:0;">Récitateurs, vitesse &amp; répétition</p>
+          </div>
+          <div class="card" onclick="switchView('tajwid')" style="cursor:pointer;">
+            <h3>Académie du Tajwid</h3>
+            <p class="subtitle" style="text-align:left;margin:0;">7 catégories vérifiées</p>
+          </div>
+          <div class="card" onclick="switchView('quiz')" style="cursor:pointer;">
+            <h3>Quiz &amp; Exercices</h3>
+            <p class="subtitle" style="text-align:left;margin:0;">QCM, Vrai/Faux &amp; historique</p>
+          </div>
+          <div class="card" onclick="switchView('memorization')" style="cursor:pointer;">
+            <h3>Mémorisation</h3>
+            <p class="subtitle" style="text-align:left;margin:0;">Objectifs &amp; révisions</p>
+          </div>
+          <div class="card" onclick="switchView('teacher')" style="cursor:pointer;">
+            <h3>Espace Enseignant</h3>
+            <p class="subtitle" style="text-align:left;margin:0;">Suivi des élèves du Markaz</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-quran" class="view">
+        <h2>Le Saint Coran — القرآن الكريم</h2>
+        <div class="row-actions" style="margin-bottom:12px;">
+          <input id="surah-search" type="text" placeholder="Rechercher par nom ou numéro (1 à 114)..." style="flex:1;min-width:220px;" />
+        </div>
+
+        <div id="surah-reader" class="card" style="display:none;margin-bottom:16px;">
+          <div class="mushaf-tools">
+            <button class="btn-emerald" type="button" onclick="prevSurah()">Précédente</button>
+            <button class="btn-emerald" type="button" onclick="nextSurah()">Suivante</button>
+            <button class="btn-emerald" type="button" onclick="toggleFavoriteSurah()">Favori</button>
+            <button class="btn-emerald" type="button" onclick="saveBookmark()">حفظ علامة</button>
+            <button class="btn-emerald" type="button" onclick="goToBookmark()">الانتقال للعلامة</button>
+          </div>
+
+          <div class="mushaf-sheet">
+            <div class="mushaf-surah-banner">
+              <span id="reader-type-badge" class="mushaf-banner-side">آياتها</span>
+              <span id="reader-title" class="mushaf-banner-title"></span>
+              <span id="reader-num-badge" class="mushaf-banner-side">سورة</span>
+            </div>
+
+            <div id="reader-bismillah-slot"></div>
+            <div id="reader-verses" class="quran-text"></div>
+          </div>
+        </div>
+
+        <div id="surah-list"></div>
+      </section>
+
+      <section id="view-audio" class="view">
+        <h2>Récitation Audio — الاستماع إلى القرآن</h2>
+        <div class="card">
+          <div class="form-group">
+            <label for="reciter-select">Récitateur</label>
+            <select id="reciter-select">
+              <option value="Alafasy_128kbps">Mishary Rashid Alafasy</option>
+              <option value="Husary_128kbps">Mahmoud Khalil Al-Husary</option>
+              <option value="Minshawy_Murattal_128kbps">Mohamed Siddiq Al-Minshawi</option>
+              <option value="Abdul_Basit_Murattal_192kbps">Abdul Basit Abdus Samad</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="audio-surah">Sourate (1 à 114)</label>
+            <select id="audio-surah"></select>
+          </div>
+          <div class="form-group">
+            <label for="audio-speed">Vitesse de lecture</label>
+            <select id="audio-speed">
+              <option value="0.75">0.75x (Apprentissage)</option>
+              <option value="1" selected>1.0x (Normal)</option>
+              <option value="1.25">1.25x</option>
+            </select>
+          </div>
+          <div class="row-actions">
+            <button class="btn-gold" style="width:auto;" type="button" onclick="playSelectedSurah()">Écouter la sourate</button>
+            <button class="btn-emerald" type="button" onclick="pauseAudio()">Pause</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-tajwid" class="view">
+        <h2>Académie du Tajwid — أكاديمية التجويد</h2>
+        <div id="tajwid-categories" class="grid-cards"></div>
+      </section>
+
+      <section id="view-quiz" class="view">
+        <h2>Quiz &amp; Exercices Islamiques</h2>
+        <div class="card" id="quiz-box"></div>
+      </section>
+
+      <section id="view-memorization" class="view">
+        <h2>Mémorisation — حفظ القرآن</h2>
+        <div class="card">
+          <p>Progression globale : <strong id="memo-percent">0%</strong></p>
+          <div class="row-actions">
+            <select id="memo-surah" style="max-width:260px;"></select>
+            <select id="memo-status" style="max-width:220px;">
+              <option value="nouvelle">Nouvelle mémorisation</option>
+              <option value="recente">Révision récente</option>
+              <option value="ancienne">Révision ancienne</option>
+              <option value="maitrise">Passage maîtrisé</option>
+              <option value="renforcer">Passage à renforcer</option>
+            </select>
+            <button class="btn-emerald" type="button" onclick="saveMemoProgress()">Enregistrer</button>
+          </div>
+          <ul id="memo-list" style="margin-top:14px;padding-left:18px;"></ul>
+        </div>
+      </section>
+
+      <section id="view-teacher" class="view">
+        <h2>Espace Enseignant — Markaz Khalid Bun El Walid</h2>
+        <div class="card">
+          <div class="form-group">
+            <label for="teacher-student">Élève</label>
+            <input id="teacher-student" type="text" placeholder="Nom de l'élève" />
+          </div>
+          <div class="form-group">
+            <label for="teacher-note">Observation pédagogique / Évaluation</label>
+            <textarea id="teacher-note" rows="3" placeholder="Ex. Sourate Al-Mulk validée, revoir Izhar..."></textarea>
+          </div>
+          <button class="btn-emerald" type="button" onclick="addTeacherNote()">Ajouter l'observation</button>
+          <ul id="teacher-notes-list" style="margin-top:14px;padding-left:18px;"></ul>
+        </div>
+      </section>
+
+      <section id="view-settings" class="view">
+        <h2>Paramètres &amp; Espace Personnel</h2>
+        <div class="card">
+          <div class="form-group">
+            <label for="setting-font">Police arabe</label>
+            <select id="setting-font">
+              <option value="'Amiri', 'Scheherazade New', serif">Amiri</option>
+              <option value="'Scheherazade New', 'Amiri', serif">Scheherazade New</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="setting-size">Taille du texte arabe (<span id="size-label">32px</span>)</label>
+            <input id="setting-size" type="range" min="22" max="46" value="32" />
+          </div>
+          <div class="row-actions">
+            <button class="btn-emerald" type="button" onclick="toggleDarkMode()">Mode clair / sombre</button>
+            <button class="btn-emerald" type="button" onclick="logoutUser()">Se déconnecter</button>
+          </div>
+          <div id="favorites-summary" style="margin-top:14px;font-size:0.9rem;"></div>
+        </div>
+
+        <section id="nooraya-settings-credit" class="nooraya-settings-card" dir="auto">
+          <h3>À propos &amp; Crédits</h3>
+          <p>
+            <strong>نورَايا — NOORAYA</strong> • Conception et réalisation :
+            <strong>Alpha Bella Sow</strong> <em>(ألفا بيلا سو)</em>
+          </p>
+          <small>Markaz Khalid Bun El Walid — Samatran, Guinée</small>
+        </section>
+      </section>
+    </main>
+
+    <div class="audio-bar" id="audio-bar">
+      <span id="audio-status">Lecteur prêt</span>
+      <audio id="quran-player" controls style="height:32px;max-width:250px;"></audio>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Navigation principale">
+      <button class="active" data-view="home" onclick="switchView('home')">Accueil</button>
+      <button data-view="quran" onclick="switchView('quran')">Coran</button>
+      <button data-view="audio" onclick="switchView('audio')">Audio</button>
+      <button data-view="tajwid" onclick="switchView('tajwid')">Tajwid</button>
+      <button data-view="quiz" onclick="switchView('quiz')">Quiz</button>
+      <button data-view="memorization" onclick="switchView('memorization')">Hifz</button>
+      <button data-view="settings" onclick="switchView('settings')">Paramètres</button>
+    </nav>
+  </div>
+
+  <script>
+    const BISMILLAH_TEXT = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
+    const SURAHS = [
+      { n: 1, ar: "الفاتحة", fr: "Al-Fatiha", ayahs: 7, type: "Mecquoise" },
+      { n: 2, ar: "البقرة", fr: "Al-Baqarah", ayahs: 286, type: "Médinoise" },
+      { n: 9, ar: "التوبة", fr: "At-Tawbah", ayahs: 129, type: "Médinoise" },
+      { n: 36, ar: "يس", fr: "Ya-Sin", ayahs: 83, type: "Mecquoise" },
+      { n: 67, ar: "الملك", fr: "Al-Mulk", ayahs: 30, type: "Mecquoise" },
+      { n: 78, ar: "النبأ", fr: "An-Naba", ayahs: 40, type: "Mecquoise" },
+      { n: 112, ar: "الإخلاص", fr: "Al-Ikhlas", ayahs: 4, type: "Mecquoise" },
+      { n: 113, ar: "الفلق", fr: "Al-Falaq", ayahs: 5, type: "Mecquoise" },
+      { n: 114, ar: "الناس", fr: "An-Nas", ayahs: 6, type: "Mecquoise" }
+    ];
+
+    const TAJWID_MODULES = [
+      { cat: "A. Introduction", rule: "Définition, importance et objectifs de l'apprentissage du tajwid." },
+      { cat: "B. Makharij", rule: "Al-Jawf, Al-Halq, Al-Lisan, Ash-Shafatan et Al-Khayshum." },
+      { cat: "C. Sifat", rule: "Al-Hams / Al-Jahr, Ash-Shiddah / Ar-Rikhwah, Al-Isti'la / Al-Istifal." },
+      { cat: "D. Noun Sakina & Tanwin", rule: "Al-Izhar, Al-Idgham, Al-Iqlab et Al-Ikhfa." },
+      { cat: "E. Mim Sakina", rule: "Al-Ikhfa ash-Shafawi, Al-Idgham ash-Shafawi et Al-Izhar ash-Shafawi." },
+      { cat: "F. Madd", rule: "Madd Tabii, Muttasil, Munfasil et Lazim." },
+      { cat: "G. Waqf & Ibtida", rule: "Signes d'arrêt et règles de reprise de la lecture." }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        q: "Combien y a-t-il de catégories principales de points d'articulation (Makharij) ?",
+        options: ["3", "5", "7"],
+        answer: 1,
+        explain: "Les 5 grands domaines sont : Al-Jawf, Al-Halq, Al-Lisan, Ash-Shafatan et Al-Khayshum."
+      },
+      {
+        q: "Quelle règle s'applique au Noun Sakina devant la lettre ب ?",
+        options: ["Al-Izhar", "Al-Iqlab", "Al-Idgham"],
+        answer: 1,
+        explain: "Devant ب, le Noun Sakina ou Tanwin se transforme en Mim avec Ghunna (Al-Iqlab)."
+      }
+    ];
+
+    let currentSurahNum = 1;
+    let quizIndex = 0;
+    let quizScore = 0;
+
+    function toArabicIndic(num) {
+      return String(num).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+    }
+
+    function stripLeadingBismillah(text) {
+      return String(text || "")
+        .replace(/^بِسْمِ\s+اللَّهِ\s+الرَّحْم[َٰ]نِ\s+الرَّحِيمِ\s*/u, "")
+        .trim();
+    }
+
+    function renderBismillahSlot(surahNum) {
+      const slot = document.getElementById("reader-bismillah-slot");
+      if (!slot) return;
+      if (surahNum === 9) {
+        slot.innerHTML = `<div class="tawbah-notice">سورة التوبة — بدون بسملة</div>`;
+      } else if (surahNum === 1) {
+        slot.innerHTML = `<div class="bismillah-box">${BISMILLAH_TEXT}</div>`;
+      } else {
+        slot.innerHTML = `<div class="bismillah-box">${BISMILLAH_TEXT}</div>`;
+      }
+    }
+
+    function updateNoorayaCreditVisibility(isLoggedIn) {
+      const onboarding = document.getElementById("onboarding-screen");
+      const shell = document.getElementById("app-shell");
+      const credit = document.getElementById("nooraya-onboarding-credit");
+      if (isLoggedIn) {
+        onboarding.style.display = "none";
+        shell.style.display = "block";
+        if (credit) credit.style.display = "none";
+      } else {
+        onboarding.style.display = "flex";
+        shell.style.display = "none";
+        if (credit) credit.style.display = "block";
+      }
+    }
+
+    function openQuranDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open("nooraya_quran_db", 1);
+        req.onupgradeneeded = () => {
+          if (!req.result.objectStoreNames.contains("surahs")) {
+            req.result.createObjectStore("surahs", { keyPath: "number" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveSurahOffline(number, ayahs) {
+      try {
+        const db = await openQuranDB();
+        const tx = db.transaction("surahs", "readwrite");
+        tx.objectStore("surahs").put({ number, ayahs, savedAt: Date.now() });
+      } catch (_) {}
+    }
+
+    async function getSurahOffline(number) {
+      try {
+        const db = await openQuranDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction("surahs", "readonly");
+          const req = tx.objectStore("surahs").get(number);
+          req.onsuccess = () => resolve(req.result ? req.result.ayahs : null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function updateNetworkBadge() {
+      let badge = document.getElementById("network-status-badge");
+      if (!badge) {
+        badge = document.createElement("span");
+        badge.id = "network-status-badge";
+        badge.style.cssText =
+          "font-size:0.75rem;padding:4px 8px;border-radius:999px;border:1px solid var(--gold);margin-right:8px;white-space:nowrap;";
+        const topbarRight = document.querySelector("header.topbar > div:last-child");
+        if (topbarRight) topbarRight.insertBefore(badge, topbarRight.firstChild);
+      }
+      const online = navigator.onLine;
+      badge.textContent = online ? "En ligne" : "Hors ligne";
+      badge.style.background = online ? "rgba(212,175,55,0.18)" : "rgba(255,255,255,0.14)";
+      badge.style.color = online ? "#d4af37" : "#f6f4ee";
+    }
+
+    function ensureOfflineDownloadControl() {
+      const settingsCard = document.querySelector("#view-settings .card");
+      if (!settingsCard || document.getElementById("download-all-quran-btn")) return;
+
+      const wrap = document.createElement("div");
+      wrap.style.marginTop = "12px";
+      wrap.innerHTML = `
+        <button id="download-all-quran-btn" class="btn-gold" style="width:auto;" type="button" onclick="downloadAll114Surahs()">
+          Télécharger les 114 sourates (hors ligne)
+        </button>
+        <div id="offline-download-progress" style="margin-top:8px;font-size:0.85rem;color:var(--muted);"></div>
+      `;
+      settingsCard.appendChild(wrap);
+    }
+
+    async function downloadAll114Surahs() {
+      const statusEl = document.getElementById("offline-download-progress");
+      const btn = document.getElementById("download-all-quran-btn");
+      if (!navigator.onLine) {
+        if (statusEl) statusEl.textContent = "Connexion requise pour lancer le téléchargement complet.";
+        return;
+      }
+      if (btn) btn.disabled = true;
+      for (let n = 1; n <= 114; n++) {
+        if (statusEl) statusEl.textContent = `Téléchargement : sourate ${n} / 114...`;
+        try {
+          const existing = await getSurahOffline(n);
+          if (!existing) {
+            const res = await fetch(`https://api.alquran.cloud/v1/surah/${n}/quran-uthmani`);
+            const data = await res.json();
+            if (data && data.data && Array.isArray(data.data.ayahs)) {
+              await saveSurahOffline(n, data.data.ayahs);
+            }
+          }
+        } catch (_) {}
+      }
+      if (statusEl) statusEl.textContent = "Téléchargement terminé : Coran disponible hors ligne.";
+      if (btn) btn.disabled = false;
+    }
+
+    async function syncAll114SurahsMeta() {
+      const cached = localStorage.getItem("nooraya_surahs_meta");
+      if (cached) {
+        try {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed) && parsed.length === 114) {
+            SURAHS.length = 0;
+            parsed.forEach((s) => SURAHS.push(s));
+            renderSurahList(document.getElementById("surah-search").value || "");
+            populateAudioSelects();
+          }
+        } catch (_) {}
+      }
+      if (!navigator.onLine) return;
+      try {
+        const res = await fetch("https://api.alquran.cloud/v1/surah");
+        const json = await res.json();
+        if (json && Array.isArray(json.data)) {
+          const mapped = json.data.map((s) => ({
+            n: s.number,
+            ar: s.name,
+            fr: s.englishName,
+            ayahs: s.numberOfAyahs,
+            type: s.revelationType === "Meccan" ? "Mecquoise" : "Médinoise"
+          }));
+          localStorage.setItem("nooraya_surahs_meta", JSON.stringify(mapped));
+          SURAHS.length = 0;
+          mapped.forEach((s) => SURAHS.push(s));
+          renderSurahList(document.getElementById("surah-search").value || "");
+          populateAudioSelects();
+        }
+      } catch (_) {}
+    }
+
+    document.getElementById("register-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = {
+        name: document.getElementById("user-name").value.trim(),
+        email: document.getElementById("user-email").value.trim(),
+        role: document.getElementById("user-role").value
+      };
+      localStorage.setItem("nooraya_user", JSON.stringify(user));
+      initApp();
+    });
+
+    function logoutUser() {
+      localStorage.removeItem("nooraya_user");
+      updateNoorayaCreditVisibility(false);
+    }
+
+    function switchView(name) {
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      document.getElementById("view-" + name).classList.add("active");
+      document.querySelectorAll("nav.bottom-nav button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.view === name);
+      });
+      if (name === "settings") {
+        renderFavoritesSummary();
+        ensureOfflineDownloadControl();
+      }
+    }
+
+    function renderSurahList(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const container = document.getElementById("surah-list");
+      const list = SURAHS.filter((s) =>
+        String(s.n).includes(q) || s.ar.includes(q) || s.fr.toLowerCase().includes(q)
+      );
+      container.innerHTML = list.map((s) => `
+        <div class="surah-item" onclick="openSurah(${s.n})">
+          <div>
+            <strong>${s.n}. ${s.fr}</strong>
+            <div style="font-size:0.82rem;color:var(--muted);">${s.type} • ${s.ayahs} versets</div>
+          </div>
+          <span class="quran-text" style="font-size:1.5rem;text-align:right;">${s.ar}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderAyahs(versesEl, ayahs, surahNum) {
+      versesEl.innerHTML = ayahs
+        .map((a) => {
+          const rawText = surahNum !== 1 && a.numberInSurah === 1
+            ? stripLeadingBismillah(a.text)
+            : a.text;
+          const safeText = rawText || a.text;
+          return `${safeText} <span class="ayah-medal">${toArabicIndic(a.numberInSurah)}</span>`;
+        })
+        .join(" ");
+    }
+
+    async function openSurah(num) {
+      currentSurahNum = num;
+      localStorage.setItem("nooraya_last_surah", String(num));
+      switchView("quran");
+      const info = SURAHS.find((s) => s.n === num) || { n: num, ar: `سورة ${num}`, fr: `Sourate ${num}`, ayahs: "", type: "" };
+      document.getElementById("surah-reader").style.display = "block";
+      document.getElementById("reader-title").textContent = info.ar;
+      document.getElementById("reader-num-badge").textContent = `رقمها ${toArabicIndic(info.n)}`;
+      document.getElementById("reader-type-badge").textContent = info.ayahs ? `آياتها ${toArabicIndic(info.ayahs)}` : info.type;
+      renderBismillahSlot(num);
+
+      const versesEl = document.getElementById("reader-verses");
+      versesEl.textContent = "جاري تحميل النص القرآني...";
+
+      const offlineAyahs = await getSurahOffline(num);
+      if (offlineAyahs && Array.isArray(offlineAyahs) && offlineAyahs.length) {
+        renderAyahs(versesEl, offlineAyahs, num);
+      }
+
+      if (!navigator.onLine) {
+        if (!offlineAyahs) {
+          versesEl.textContent = "سورة غير متوفرة دون إنترنت بعد.";
+        }
+        return;
+      }
+
+      try {
+        const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/quran-uthmani`);
+        const data = await res.json();
+        if (data && data.data && Array.isArray(data.data.ayahs)) {
+          renderAyahs(versesEl, data.data.ayahs, num);
+          await saveSurahOffline(num, data.data.ayahs);
+          return;
+        }
+      } catch (_) {}
+
+      if (!offlineAyahs) {
+        versesEl.textContent = "يتطلب الاتصال بالإنترنت لتحميل السورة كاملة.";
+      }
+    }
+
+    function prevSurah() { if (currentSurahNum > 1) openSurah(currentSurahNum - 1); }
+    function nextSurah() { if (currentSurahNum < 114) openSurah(currentSurahNum + 1); }
+
+    function toggleFavoriteSurah() {
+      const favs = JSON.parse(localStorage.getItem("nooraya_favs") || "[]");
+      if (!favs.includes(currentSurahNum)) favs.push(currentSurahNum);
+      localStorage.setItem("nooraya_favs", JSON.stringify(favs));
+      alert("Sourate ajoutée aux favoris.");
+    }
+
+    function saveBookmark() {
+      localStorage.setItem("nooraya_bookmark_surah", String(currentSurahNum));
+      alert(`تم حفظ العلامة: سورة ${toArabicIndic(currentSurahNum)}`);
+    }
+
+    function goToBookmark() {
+      const saved = Number(localStorage.getItem("nooraya_bookmark_surah") || "0");
+      if (!saved) {
+        alert("لا توجد علامة محفوظة بعد.");
+        return;
+      }
+      openSurah(saved);
+    }
+
+    function renderFavoritesSummary() {
+      const favs = JSON.parse(localStorage.getItem("nooraya_favs") || "[]");
+      document.getElementById("favorites-summary").textContent =
+        favs.length ? `Sourates favorites : ${favs.join(", ")}` : "Aucune sourate favorite enregistrée.";
+    }
+
+    function populateAudioSelects() {
+      const sel = document.getElementById("audio-surah");
+      const memoSel = document.getElementById("memo-surah");
+      const options = Array.from({ length: 114 }, (_, i) => {
+        const n = i + 1;
+        const found = SURAHS.find((s) => s.n === n);
+        return `<option value="${n}">${n}. ${found ? found.fr : "Sourate " + n}</option>`;
+      }).join("");
+      sel.innerHTML = options;
+      memoSel.innerHTML = options;
+    }
+
+    function playSelectedSurah() {
+      const reciter = document.getElementById("reciter-select").value;
+      const num = String(document.getElementById("audio-surah").value).padStart(3, "0");
+      const speed = Number(document.getElementById("audio-speed").value);
+      const player = document.getElementById("quran-player");
+      player.src = `https://everyayah.com/data/${reciter}/${num}001.mp3`;
+      player.playbackRate = speed;
+      player.play().catch(() => {
+        document.getElementById("audio-status").textContent =
+          "Audio indisponible hors ligne (non encore mis en cache).";
+      });
+      document.getElementById("audio-status").textContent = `Lecture : Sourate ${Number(num)}`;
+    }
+
+    function pauseAudio() { document.getElementById("quran-player").pause(); }
+
+    function renderTajwid() {
+      document.getElementById("tajwid-categories").innerHTML = TAJWID_MODULES.map((m) => `
+        <div class="card">
+          <h3>${m.cat}</h3>
+          <p style="margin:0;color:var(--muted);font-size:0.92rem;">${m.rule}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderQuiz() {
+      const box = document.getElementById("quiz-box");
+      if (quizIndex >= QUIZ_DATA.length) {
+        box.innerHTML = `<h3>Résultat : ${quizScore} / ${QUIZ_DATA.length}</h3>
+          <button class="btn-emerald" type="button" onclick="quizIndex=0;quizScore=0;renderQuiz();">Recommencer</button>`;
+        return;
+      }
+      const item = QUIZ_DATA[quizIndex];
+      box.innerHTML = `
+        <div class="pill">Question ${quizIndex + 1} / ${QUIZ_DATA.length}</div>
+        <h3>${item.q}</h3>
+        ${item.options.map((opt, idx) => `
+          <button class="btn-emerald" style="display:block;width:100%;text-align:left;margin-bottom:8px;" type="button" onclick="answerQuiz(${idx})">${opt}</button>
+        `).join("")}
+      `;
+    }
+
+    function answerQuiz(idx) {
+      const item = QUIZ_DATA[quizIndex];
+      if (idx === item.answer) {
+        quizScore++;
+        alert("Bonne réponse ! " + item.explain);
+      } else {
+        alert("À revoir : " + item.explain);
+      }
+      quizIndex++;
+      renderQuiz();
+    }
+
+    function saveMemoProgress() {
+      const surah = document.getElementById("memo-surah").value;
+      const status = document.getElementById("memo-status").value;
+      const data = JSON.parse(localStorage.getItem("nooraya_memo") || "{}");
+      data[surah] = status;
+      localStorage.setItem("nooraya_memo", JSON.stringify(data));
+      renderMemo();
+    }
+
+    function renderMemo() {
+      const data = JSON.parse(localStorage.getItem("nooraya_memo") || "{}");
+      const entries = Object.entries(data);
+      const mastered = entries.filter(([, v]) => v === "maitrise").length;
+      document.getElementById("memo-percent").textContent = `${Math.round((mastered / 114) * 100)}%`;
+      document.getElementById("memo-list").innerHTML = entries
+        .map(([k, v]) => `<li>Sourate ${k} : <strong>${v}</strong></li>`)
+        .join("");
+    }
+
+    function addTeacherNote() {
+      const student = document.getElementById("teacher-student").value.trim();
+      const note = document.getElementById("teacher-note").value.trim();
+      if (!student || !note) return;
+      const notes = JSON.parse(localStorage.getItem("nooraya_teacher_notes") || "[]");
+      notes.unshift({ student, note, date: new Date().toLocaleDateString("fr-FR") });
+      localStorage.setItem("nooraya_teacher_notes", JSON.stringify(notes));
+      document.getElementById("teacher-note").value = "";
+      renderTeacherNotes();
+    }
+
+    function renderTeacherNotes() {
+      const notes = JSON.parse(localStorage.getItem("nooraya_teacher_notes") || "[]");
+      document.getElementById("teacher-notes-list").innerHTML = notes
+        .map((n) => `<li><strong>${n.student}</strong> (${n.date}) : ${n.note}</li>`)
+        .join("");
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+      localStorage.setItem("nooraya_dark", document.body.classList.contains("dark-mode") ? "1" : "0");
+    }
+
+    document.getElementById("surah-search").addEventListener("input", (e) => renderSurahList(e.target.value));
+    document.getElementById("setting-font").addEventListener("change", (e) => {
+      document.documentElement.style.setProperty("--arabic-font", e.target.value);
+    });
+    document.getElementById("setting-size").addEventListener("input", (e) => {
+      document.documentElement.style.setProperty("--arabic-size", e.target.value + "px");
+      document.getElementById("size-label").textContent = e.target.value + "px";
+    });
+    document.getElementById("resume-btn").addEventListener("click", () => {
+      const last = Number(localStorage.getItem("nooraya_last_surah") || "1");
+      openSurah(last);
+    });
+
+    function initApp() {
+      const raw = localStorage.getItem("nooraya_user");
+      if (!raw) {
+        updateNoorayaCreditVisibility(false);
+        return;
+      }
+      const user = JSON.parse(raw);
+      document.getElementById("welcome-user").textContent = `Assalamu Alaikum, ${user.name}`;
+      updateNoorayaCreditVisibility(true);
+      updateNetworkBadge();
+      renderSurahList();
+      populateAudioSelects();
+      renderTajwid();
+      renderQuiz();
+      renderMemo();
+      renderTeacherNotes();
+      ensureOfflineDownloadControl();
+      syncAll114SurahsMeta();
+    }
+
+    if (localStorage.getItem("nooraya_dark") === "1") {
+      document.body.classList.add("dark-mode");
+    }
+
+    window.addEventListener("online", updateNetworkBadge);
+    window.addEventListener("offline", updateNetworkBadge);
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
