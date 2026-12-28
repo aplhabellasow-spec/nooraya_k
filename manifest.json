@@ -1,0 +1,19 @@
+{
+  "name": "NOORAYA — القرآن الكريم والتجويد",
+  "short_name": "NOORAYA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#064e3b",
+  "theme_color": "#064e3b",
+  "lang": "fr",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
